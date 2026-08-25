@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The Quiet Wall — anonymous poems at Saiidi Poetry." />
+    <title>The Quiet Wall | Saiidi Poetry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="wall-page">
+    <main class="wall">
+      <header class="wall-header">
+        <a class="wall-brand" href="index.html">SAIIDI<span>POETRY</span></a>
+        <a class="wall-back" href="poets-corner.html">← POET’S CORNER</a>
+      </header>
+
+      <section class="wall-intro" aria-labelledby="wall-title">
+        <p>THE QUIET WALL</p>
+        <h1 id="wall-title">There is room<br />for your whole poem.</h1>
+        <p class="wall-lede">No theme. No performance. Just words left here for somebody to find when they need them.</p>
+        <button class="wall-slow-button" type="button" id="wall-slow-button">READ SLOWLY</button>
+      </section>
+
+      <section class="wall-shelf" aria-label="Selected poems">
+        <article class="wall-poem" data-title="A Small Light" data-name="Moonwater" data-poem="I kept a small light|in my pocket|for the days|the sky forgot itself.">
+          <p class="wall-poem-title">A Small Light</p><p class="wall-excerpt">I kept a small light<br />in my pocket<br />for the days the sky forgot itself.</p><footer>— Moonwater</footer>
+        </article>
+        <article class="wall-poem" data-title="Unlearning" data-name="Sunday Ash" data-poem="I am unlearning|the old religion|of disappearing|when the room gets full.">
+          <p class="wall-poem-title">Unlearning</p><p class="wall-excerpt">I am unlearning<br />the old religion<br />of disappearing.</p><footer>— Sunday Ash</footer>
+        </article>
+        <article class="wall-poem" data-title="Enough" data-name="River Glass" data-poem="Today I made tea.|Today I answered no one.|Today I stayed.|This was enough.">
+          <p class="wall-poem-title">Enough</p><p class="wall-excerpt">Today I made tea.<br />Today I stayed.<br />This was enough.</p><footer>— River Glass</footer>
+        </article>
+        <article class="wall-poem" data-title="The Garden" data-name="Moss After Rain" data-poem="I thought grief|was the end of the garden.|Then something green|began using my name.">
+          <p class="wall-poem-title">The Garden</p><p class="wall-excerpt">Then something green<br />began using<br />my name.</p><footer>— Moss After Rain</footer>
+        </article>
+      </section>
+
+      <section class="wall-submit-note">
+        <p>THE WALL IS OPEN</p>
+        <h2>Your poem can rest here too.</h2>
+        <button type="button" id="wall-share-button">SHARE A POEM</button>
+      </section>
+    </main>
+
+    <section class="slow-reader" id="slow-reader" aria-modal="true" aria-labelledby="slow-title" role="dialog" hidden>
+      <button class="slow-close" id="slow-close" type="button" aria-label="Close slow reading">×</button>
+      <button class="slow-previous" id="slow-previous" type="button" aria-label="Read previous poem">←</button>
+      <article class="slow-poem">
+        <p class="slow-kicker">READ SLOWLY</p>
+        <h2 id="slow-title"></h2>
+        <p class="slow-copy" id="slow-copy"></p>
+        <footer id="slow-name"></footer>
+      </article>
+      <button class="slow-next" id="slow-next" type="button" aria-label="Read next poem">→</button>
+    </section>
+    <section class="pen-name-modal" id="pen-name-modal" aria-modal="true" aria-labelledby="pen-name-title" role="dialog" hidden>
+      <button class="pen-modal-close" id="pen-modal-close" type="button" aria-label="Close">×</button>
+      <div class="pen-modal-panel">
+        <p class="pen-name-eyebrow">BEFORE YOU SHARE A POEM</p>
+        <h2 id="pen-name-title">Choose a pen name.</h2>
+        <p>Bring one of your own, or let the garden name you. Only this name will appear beside your work.</p>
+        <form class="pen-name-form" id="pen-name-form">
+          <label class="sr-only" for="pen-name">Your pen name</label>
+          <input id="pen-name" name="pen-name" maxlength="36" autocomplete="off" placeholder="a name for this room" required />
+          <button class="pen-generate" type="button" id="pen-generate">CREATE ONE FOR ME</button>
+          <button class="pen-submit" type="submit">CONTINUE</button>
+        </form>
+        <p class="pen-note" id="pen-note" aria-live="polite">No real name needed. You can change this later.</p>
+      </div>
+    </section>
+    <script>
+      const poems = [...document.querySelectorAll('.wall-poem')].map((poem) => ({
+        title: poem.dataset.title, name: poem.dataset.name, lines: poem.dataset.poem.split('|')
+      }));
+      const reader = document.querySelector('#slow-reader');
+      const title = document.querySelector('#slow-title');
+      const copy = document.querySelector('#slow-copy');
+      const name = document.querySelector('#slow-name');
+      const shareButton = document.querySelector('#wall-share-button');
+      const penModal = document.querySelector('#pen-name-modal');
+      const penForm = document.querySelector('#pen-name-form');
+      const penInput = document.querySelector('#pen-name');
+      const penNote = document.querySelector('#pen-note');
+      const generatedNames = ['Moss After Rain', 'Quiet Mercury', 'Sunday Ash', 'Softly, Fern', 'Blue Hour', 'A Small Wildflower', 'Honeyed Static', 'Cloud Keeper'];
+      let current = 0;
+      function showPoem() {
+        const poem = poems[current];
+        title.textContent = poem.title;
+        copy.innerHTML = poem.lines.join('<br>');
+        name.textContent = `— ${poem.name}`;
+      }
+      document.querySelector('#wall-slow-button').addEventListener('click', () => { reader.hidden = false; showPoem(); });
+      document.querySelector('#slow-close').addEventListener('click', () => { reader.hidden = true; });
+      document.querySelector('#slow-next').addEventListener('click', () => { current = (current + 1) % poems.length; showPoem(); });
+      document.querySelector('#slow-previous').addEventListener('click', () => { current = (current - 1 + poems.length) % poems.length; showPoem(); });
+      shareButton.addEventListener('click', () => {
+        const savedName = localStorage.getItem('saiidi-pen-name');
+        if (savedName) {
+          penInput.value = savedName;
+          penNote.textContent = `You are already known here as ${savedName}. Your poem form will live here next.`;
+        }
+        penModal.hidden = false;
+        penInput.focus();
+      });
+      document.querySelector('#pen-modal-close').addEventListener('click', () => { penModal.hidden = true; shareButton.focus(); });
+      document.querySelector('#pen-generate').addEventListener('click', () => {
+        const penName = generatedNames[Math.floor(Math.random() * generatedNames.length)];
+        penInput.value = penName;
+        penNote.textContent = `How does “${penName}” feel? You can still make it your own.`;
+      });
+      penForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const penName = penInput.value.trim();
+        if (!penName) return;
+        localStorage.setItem('saiidi-pen-name', penName);
+        penNote.textContent = `You are known here as ${penName}. Your poem form will live here next.`;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A piece from Saiidi Poetry." />
+    <title>A Piece | Saiidi Poetry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="work-page">
+    <main class="work-detail">
+      <header class="work-header"><a class="work-brand" href="index.html">SAIIDI<span>POETRY</span></a><a class="work-back" href="verse-vision.html">← VERSE &amp; VISION</a></header>
+      <article class="work-piece">
+        <p class="work-type" id="work-type">A PIECE TO SIT WITH</p>
+        <h1 id="work-title">Letters I never sent myself</h1>
+        <div class="work-media" id="work-media"><span>YOUR VIDEO,<br />IMAGE, OR AUDIO<br />LIVES HERE</span></div>
+        <div class="work-copy" id="work-copy"></div>
+      </article>
+    </main>
+    <script>
+      const pieces = {
+        notes: { type: 'A NOTE FROM SAIIDI', title: 'A little closer than a page can be.', media: 'VIDEO NOTE', copy: 'This is where a short video reading, a voice note, or a small hello from you can live. Replace this placeholder with your YouTube or Vimeo embed when it is ready.' },
+        letters: { type: 'VISUAL POEM', title: 'Letters I never sent myself', media: 'VISUAL POEM', copy: 'A visual poem about returning to your own voice. This page can hold the full image, the poem in its original form, and a small note about what brought it into being.' },
+        'blue-hour': { type: 'WRITER’S NOTE', title: 'Blue hour notes', media: 'A PAGE FROM THE NOTEBOOK', copy: 'Words written in the in-between: the part of the day where you are not quite leaving and not quite arriving. This is where the full reflection will be read.' },
+        holding: { type: 'AUDIO READING', title: 'Things I am learning to hold', media: 'AUDIO READING', copy: 'An audio reading for softer days. When your recording is ready, this panel can become a simple player with a play button, duration, and transcript.' }
+      };
+      const piece = pieces[new URLSearchParams(location.search).get('piece')] || pieces.letters;
+      document.title = `${piece.title} | Saiidi Poetry`;
+      document.querySelector('#work-type').textContent = piece.type;
+      document.querySelector('#work-title').textContent = piece.title;
+      document.querySelector('#work-media span').textContent = piece.media;
+      document.querySelector('#work-copy').textContent = piece.copy;
+    </script>
+  </body>
+</html>

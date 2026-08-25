@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An edition from Saiidi Poetry." />
+    <title>An Edition | Saiidi Poetry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="edition-page">
+    <main class="edition-detail">
+      <header class="edition-detail-header"><a class="edition-detail-brand" href="index.html">SAIIDI<span>POETRY</span></a><a class="edition-detail-back" href="editions.html">← THE SHELF</a></header>
+      <section class="edition-detail-content">
+        <div class="edition-detail-cover" id="edition-cover">YOUR<br />BOOK<br />HERE</div>
+        <div class="edition-detail-story">
+          <p class="edition-detail-kicker">AN EDITION TO KEEP</p>
+          <h1 id="edition-title">First collection</h1>
+          <p class="edition-for" id="edition-for">For the days you need to remember that you have always been allowed to feel.</p>
+          <blockquote id="edition-excerpt">“There are ways of coming home<br />that have nothing to do with a door.”</blockquote>
+          <p class="edition-note" id="edition-note">A small collection of poems for the parts of you that have been waiting to be held more gently.</p>
+          <div class="edition-format-picker" aria-label="Choose your edition">
+            <p>CHOOSE HOW IT LIVES WITH YOU</p>
+            <div>
+              <button class="format-choice is-selected" type="button" data-format="ebook">eBOOK</button>
+              <button class="format-choice" type="button" data-format="physical">PHYSICAL BOOK</button>
+            </div>
+          </div>
+          <dl class="edition-details"><div><dt>YOUR EDITION</dt><dd id="edition-format">eBook · PDF / ePub</dd></div><div><dt>PRICE</dt><dd id="edition-price">R___</dd></div></dl>
+          <!-- Replace #checkout with your Gumroad, Payhip, Shopify, or other secure checkout URL. -->
+          <a class="edition-checkout" id="edition-checkout" href="#checkout">BRING THIS HOME</a>
+          <p class="edition-checkout-note">Checkout will be handled securely when this edition is ready.</p>
+        </div>
+      </section>
+      <section class="edition-making" aria-labelledby="making-title">
+        <div class="making-video">
+          <!-- Replace this with your behind-the-scenes video embed. -->
+          <button type="button" aria-label="Play the making of this book">PLAY<br />THE MAKING</button>
+        </div>
+        <div>
+          <p class="edition-detail-kicker">MADE SLOWLY</p>
+          <h2 id="making-title">The book before it became a book.</h2>
+          <p>Writing at the table. Crossing things out. Reading a poem out loud until it sounds like itself. This is where you can share the making-of video: the small, human path from first line to finished pages.</p>
+        </div>
+      </section>
+    </main>
+    <script>
+      const editions = {
+        'first-collection': {
+          cover: 'YOUR<br>BOOK<br>HERE', title: 'First collection',
+          for: 'For the days you need to remember that you have always been allowed to feel.',
+          excerpt: '“There are ways of coming home<br>that have nothing to do with a door.”',
+          note: 'A small collection of poems for the parts of you that have been waiting to be held more gently.',
+          ebook: 'eBook · PDF / ePub', physical: 'Paperback · 84 pages', ebookPrice: 'R___', physicalPrice: 'R___', dark: true
+        },
+        'little-notes': {
+          cover: 'SMALL<br>EDITION', title: 'Little book of notes',
+          for: 'For the softer days—the ones that ask you to move slowly and stay close to yourself.',
+          excerpt: '“Some healing looks like making tea<br>and answering no one.”',
+          note: 'Short poems and small reminders made to rest beside your bed, in your bag, or wherever you need a little company.',
+          ebook: 'eBook · PDF / ePub', physical: 'Pocket paperback · 48 pages', ebookPrice: 'R___', physicalPrice: 'R___', dark: false
+        }
+      };
+      const edition = editions[new URLSearchParams(location.search).get('book')] || editions['first-collection'];
+      document.title = `${edition.title} | Saiidi Poetry`;
+      const cover = document.querySelector('#edition-cover');
+      cover.innerHTML = edition.cover;
+      cover.classList.toggle('light-cover', !edition.dark);
+      document.querySelector('#edition-title').textContent = edition.title;
+      document.querySelector('#edition-for').textContent = edition.for;
+      document.querySelector('#edition-excerpt').innerHTML = edition.excerpt;
+      document.querySelector('#edition-note').textContent = edition.note;
+      const formatText = document.querySelector('#edition-format');
+      const priceText = document.querySelector('#edition-price');
+      function chooseFormat(format) {
+        document.querySelectorAll('.format-choice').forEach((button) => button.classList.toggle('is-selected', button.dataset.format === format));
+        formatText.textContent = edition[format];
+        priceText.textContent = edition[`${format}Price`];
+      }
+      document.querySelectorAll('.format-choice').forEach((button) => button.addEventListener('click', () => chooseFormat(button.dataset.format)));
+      chooseFormat('ebook');
+    </script>
+  </body>
+</html>

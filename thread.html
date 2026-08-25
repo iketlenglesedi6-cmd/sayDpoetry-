@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="This month's shared poetry thread at Saiidi Poetry." />
+    <title>The Thread | Saiidi Poetry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="thread-page">
+    <main class="thread">
+      <header class="thread-header">
+        <a class="thread-brand" href="index.html">SAIIDI<span>POETRY</span></a>
+        <a class="thread-back" href="poets-corner.html">← POET’S CORNER</a>
+      </header>
+
+      <section class="thread-intro" aria-labelledby="thread-title">
+        <p>THIS MONTH’S THREAD</p>
+        <h1 id="thread-title">What are you learning<br />to carry gently?</h1>
+        <p class="thread-invitation">A question passed gently from one anonymous poet to another. Read slowly. Let a line stay with you.</p>
+      </section>
+
+      <section class="thread-lines" aria-label="Poems in this month's thread">
+        <article class="thread-line">
+          <p>i am learning that survival<br />does not always sound<br />like a battle cry.</p>
+          <footer>— <span>River Glass</span></footer>
+        </article>
+        <article class="thread-line thread-line-featured">
+          <p>some days i carry myself<br />like a cup filled too close<br />to the edge.<br /><br />still, i do not spill.</p>
+          <footer>— <span>Moonwater</span></footer>
+        </article>
+        <article class="thread-line">
+          <p>the softest thing i own<br />is the way i have begun<br />to forgive my own becoming.</p>
+          <footer>— <span>Sunday Ash</span></footer>
+        </article>
+      </section>
+
+      <section class="thread-afterword" aria-labelledby="thread-afterword-title">
+        <p class="leave-kicker">THE THREAD IS STILL OPEN</p>
+        <h2 id="thread-afterword-title">What would you add?</h2>
+        <p>There is no need to have a whole poem. One honest line is enough.</p>
+        <button class="thread-open" type="button" id="thread-open">ADD YOUR THREAD</button>
+      </section>
+
+      <section class="thread-gathering" aria-labelledby="gathering-title">
+        <p class="gathering-count">86 VOICES HAVE JOINED THIS MONTH</p>
+        <h2 id="gathering-title">Continue into the gathering.</h2>
+        <p class="gathering-intro">Not every line asks to be held in the same way. Wander through the rest at your own pace.</p>
+        <div class="gathering-grid" id="gathering-grid" aria-live="polite"></div>
+        <button class="gathering-more" id="gathering-more" type="button">SHOW ME MORE VOICES</button>
+      </section>
+
+      <section class="thread-compose" id="thread-compose" aria-labelledby="compose-title" hidden>
+        <button class="compose-close" type="button" id="compose-close" aria-label="Close writing space">×</button>
+        <div class="compose-panel">
+          <p class="leave-kicker" id="viewer-name">A LINE FROM YOU</p>
+          <h2 id="compose-title">Leave a small thing here.</h2>
+          <form id="thread-form">
+            <label class="sr-only" for="thread-entry">Your line for the thread</label>
+            <textarea id="thread-entry" maxlength="280" placeholder="write without having to explain it"></textarea>
+            <button type="submit">PLACE IT IN THE THREAD</button>
+          </form>
+          <p class="thread-form-note" id="thread-form-note">Only your pen name will appear beside it.</p>
+        </div>
+      </section>
+    </main>
+    <script>
+      const penName = localStorage.getItem('saiidi-pen-name') || 'A Quiet Guest';
+      const viewerName = document.querySelector('#viewer-name');
+      const form = document.querySelector('#thread-form');
+      const entry = document.querySelector('#thread-entry');
+      const note = document.querySelector('#thread-form-note');
+      const compose = document.querySelector('#thread-compose');
+      const openCompose = document.querySelector('#thread-open');
+      const closeCompose = document.querySelector('#compose-close');
+      const gatheringGrid = document.querySelector('#gathering-grid');
+      const moreVoices = document.querySelector('#gathering-more');
+      const gatheringLines = [
+        ['i have begun to call rest / a place i am allowed / to return to.', 'Velvet Static'],
+        ['my hands are learning / the language of unclenching.', 'Little Comet'],
+        ['today i did not abandon myself. / that is enough for now.', 'Moss After Rain'],
+        ['there is a version of me / who is no longer asking / to be forgiven for existing.', 'Tender Weather'],
+        ['i carry my mother\'s laughter / like warm fruit / in the pocket of my coat.', 'Blue Hour'],
+        ['the wound became a window / only after i stopped / calling it a door.', 'Saffron Ink'],
+        ['i am still here. / quietly, but entirely.', 'River Glass'],
+        ['some tenderness / takes years to recognise / as your own.', 'Quiet Mercury'],
+        ['i left the light on / for the part of me / still finding its way home.', 'Cloud Keeper'],
+        ['the body remembers / what the mouth / cannot carry alone.', 'Softly, Fern'],
+        ['perhaps becoming / is simply learning / how to stay.', 'Sunday Ash'],
+        ['i am not late. / i am arriving / in my own season.', 'Honeyed Static'],
+        ['there are mornings / i choose myself / without making a sound.', 'Paper Moon'],
+        ['the smallest mercy / was letting my heart / be unfinished.', 'Juniper Blue'],
+        ['i keep finding / whole gardens / where i thought there was only grief.', 'Wild Fig'],
+        ['the sky did not ask me / to be useful today. / only present.', 'Ash & Rain'],
+        ['i am learning / not to make a home / inside every goodbye.', 'Dove Letter'],
+        ['some healing looks like / making tea / and answering no one.', 'Cedar Light']
+      ];
+      let visibleLines = 0;
+
+      function showMoreLines() {
+        gatheringLines.slice(visibleLines, visibleLines + 6).forEach(([line, name], index) => {
+          const poem = document.createElement('article');
+          poem.className = 'gathering-poem';
+          poem.style.setProperty('--tilt', `${((visibleLines + index) % 3 - 1) * .55}deg`);
+          poem.innerHTML = `<p>${line.replaceAll('\n', '<br>')}</p><footer>— <span>${name}</span></footer>`;
+          gatheringGrid.appendChild(poem);
+        });
+        visibleLines += 6;
+        if (visibleLines >= gatheringLines.length) {
+          moreVoices.textContent = 'THE GATHERING IS STILL GROWING';
+          moreVoices.disabled = true;
+        }
+      }
+
+      showMoreLines();
+      moreVoices.addEventListener('click', showMoreLines);
+
+      viewerName.textContent = `A LINE FROM ${penName.toUpperCase()}`;
+      openCompose.addEventListener('click', () => {
+        compose.hidden = false;
+        document.body.classList.add('compose-open');
+        entry.focus();
+      });
+      closeCompose.addEventListener('click', () => {
+        compose.hidden = true;
+        document.body.classList.remove('compose-open');
+        openCompose.focus();
+      });
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const text = entry.value.trim();
+        if (!text) return;
+        note.textContent = `Your line has been placed here as ${penName}.`;
+        entry.value = '';
+        setTimeout(() => {
+          compose.hidden = true;
+          document.body.classList.remove('compose-open');
+        }, 1200);
+      });
+    </script>
+  </body>
+</html>

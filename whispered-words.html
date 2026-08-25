@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Whispered Words — anonymous tenderness for strangers." />
+    <title>Whispered Words | Saiidi Poetry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="whisper-page">
+    <main class="whisper">
+      <header class="whisper-header"><a class="whisper-brand" href="index.html">SAIIDI<span>POETRY</span></a><a class="whisper-back" href="where.html">← CHOOSE ANOTHER ROOM</a></header>
+      <section class="whisper-intro" aria-labelledby="whisper-title">
+        <p>WHISPERED WORDS</p>
+        <h1 id="whisper-title">What did you<br /><em>come here carrying?</em></h1>
+        <p>Choose the feeling closest to your hands. Someone may have left a word for you.</p>
+      </section>
+
+      <section class="whisper-ritual" aria-label="Choose what you are carrying">
+        <div class="whisper-choices">
+          <button type="button" data-feeling="grief">grief</button>
+          <button type="button" data-feeling="love">love</button>
+          <button type="button" data-feeling="becoming">becoming</button>
+          <button type="button" data-feeling="loneliness">loneliness</button>
+          <button type="button" data-feeling="hope">hope</button>
+          <button type="button" data-feeling="unnamed">a thing I can’t name</button>
+        </div>
+        <article class="whisper-letter" id="whisper-letter" aria-live="polite">
+          <p class="letter-kicker">A WHISPER IS WAITING</p>
+          <h2 id="letter-title">Choose a feeling.</h2>
+          <p id="letter-copy">There is no right way to arrive here.</p>
+          <footer id="letter-name"></footer>
+        </article>
+      </section>
+
+      <section class="whisper-leave">
+        <p>FOR SOMEONE WHO HAS NOT ARRIVED YET</p>
+        <h2>Leave a whisper.</h2>
+        <p>It may find the person who needs it on another day.</p>
+        <button type="button" id="open-whisper-form">LEAVE SOMETHING GENTLE</button>
+      </section>
+    </main>
+
+    <section class="whisper-compose" id="whisper-compose" role="dialog" aria-modal="true" aria-labelledby="compose-title" hidden>
+      <button class="whisper-close" type="button" id="close-whisper-form" aria-label="Close">×</button>
+      <div class="whisper-compose-panel">
+        <p>FOR A STRANGER, LATER</p>
+        <h2 id="compose-title">Leave a whisper.</h2>
+        <textarea id="whisper-input" maxlength="380" placeholder="you do not have to make it perfect"></textarea>
+        <button type="button" id="place-whisper">PLACE IT GENTLY</button>
+        <p id="whisper-note">No likes. No comments. Just a small thing left with care.</p>
+      </div>
+    </section>
+    <script>
+      const whispers = {
+        grief: ['For when grief is near', 'You are not doing it wrong because it still hurts. Some love takes a long time to learn a new shape.', '— a quiet guest'],
+        love: ['For when love feels large', 'Let it be tender without asking it to be certain. You are allowed to love what you cannot hold forever.', '— Blue Hour'],
+        becoming: ['For the person becoming', 'You do not need to recognise yourself yet. Keep going—newness is often shy at first.', '— Moss After Rain'],
+        loneliness: ['For when the room feels too quiet', 'Somewhere, someone else is also looking at the same moon and trying to make it through the evening.', '— Sunday Ash'],
+        hope: ['For when hope feels small', 'A small light is still a light. Let it be enough to see the next step.', '— River Glass'],
+        unnamed: ['For the thing without a name', 'You do not have to explain it before you are allowed to feel it. Sit here for a moment. We believe you.', '— Softly, Fern']
+      };
+      const title = document.querySelector('#letter-title');
+      const copy = document.querySelector('#letter-copy');
+      const name = document.querySelector('#letter-name');
+      const letter = document.querySelector('#whisper-letter');
+      document.querySelectorAll('[data-feeling]').forEach((button) => button.addEventListener('click', () => {
+        const [nextTitle, nextCopy, nextName] = whispers[button.dataset.feeling];
+        document.querySelectorAll('[data-feeling]').forEach((choice) => choice.classList.toggle('is-chosen', choice === button));
+        title.textContent = nextTitle; copy.textContent = nextCopy; name.textContent = nextName;
+        letter.classList.remove('is-revealed'); void letter.offsetWidth; letter.classList.add('is-revealed');
+      }));
+      const compose = document.querySelector('#whisper-compose');
+      document.querySelector('#open-whisper-form').addEventListener('click', () => { compose.hidden = false; document.querySelector('#whisper-input').focus(); });
+      document.querySelector('#close-whisper-form').addEventListener('click', () => { compose.hidden = true; });
+      document.querySelector('#place-whisper').addEventListener('click', () => {
+        const input = document.querySelector('#whisper-input');
+        if (!input.value.trim()) return;
+        document.querySelector('#whisper-note').textContent = 'Your whisper is resting here, waiting for its person.';
+        input.value = '';
+      });
+    </script>
+  </body>
+</html>
